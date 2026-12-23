@@ -174,7 +174,7 @@ function render(){
  $('fill').style.width=(100*(list.length-left)/list.length)+'%';
  $('prev').disabled=sel===1;$('next').disabled=sel===30;$('start').value=startStr;$('saved').textContent=status;
  const up=clamp(t+1),b=$('banner');b.textContent='';
- if(t>=0&&t<30&&nightSpecial(up)){b.hidden=false;
+ if(t>=0&&t<30&&up===15){b.hidden=false;
   b.append(el('div','name','الليلة بعد المغرب: '+nightSpecial(up)));
   b.append(el('div','sub',(special[up]||up===firstDow(5))?'أعمالها ضمن يوم '+A(up)+' رجب.':'ليس لها عمل خاص، والأعمال اليومية كالمعتاد.'));
   if(sel!==up){const g=el('button',null,'اعرض أعمالها');g.onclick=()=>{sel=up;render()};b.append(g)}
